@@ -1,4 +1,4 @@
-import { loadCollections, saveCollections, nextCollectionId } from "./storage.js";
+import { loadCollections, saveCollections, nextCollectionId, saveOpenCollectionId } from "./storage.js";
 
 const collectionForm = document.querySelector("#collection-form");
 const formStatus = document.querySelector("#collection-form-status");
@@ -95,6 +95,12 @@ function createActions(collection) {
     const actions = document.createElement("div");
     actions.className = "collection-actions";
 
+    const open = document.createElement("a");
+    open.className = "button button-small";
+    open.href = "Collection.html";
+    open.dataset.openCollection = collection.id;
+    open.textContent = "Open";
+
     const edit = document.createElement("button");
     edit.className = "button button-small";
     edit.type = "button";
@@ -107,7 +113,7 @@ function createActions(collection) {
     remove.dataset.deleteCollection = collection.id;
     remove.textContent = "Delete";
 
-    actions.append(edit, remove);
+    actions.append(open, edit, remove);
     return actions;
 }
 
@@ -116,8 +122,7 @@ function createDeleteConfirm(collection, gameCount) {
     box.className = "collection-confirm";
 
     const question = document.createElement("p");
-    question.textContent = gameCount === 1 ? "Delete \"" + collection.name + "\" and its 1 game?" : "Delete \"" + collection.name + "\" and its " + gameCount + " games?";
-
+    question.textContent = "Delete \"" + collection.name + "\" and its " + gameCount + " games?";
     const actions = document.createElement("div");
     actions.className = "collection-actions";
 
@@ -322,6 +327,12 @@ collectionForm.addEventListener("submit", (event) => {
 });
 
 list.addEventListener("click", (event) => {
+    const openLink = event.target.closest("[data-open-collection]");
+    if (openLink && list.contains(openLink)) {
+        saveOpenCollectionId(Number(openLink.dataset.openCollection));
+        return;
+    }
+
     const editButton = event.target.closest("[data-edit-collection]");
     if (editButton && list.contains(editButton)) {
         openEdit(Number(editButton.dataset.editCollection));
