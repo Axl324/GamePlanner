@@ -32,24 +32,39 @@ export function nextId(items) {
     return newId;
 }
 
-export function nextCollectionId(collections) {
-    return nextId(collections);
+    return nextId;
 }
 
-export function saveOpenCollectionId(collectionId) {
+const CHAT_KEY = "gamePlannerChat";
+
+export function loadChat() {
     try {
-        localStorage.setItem(OPEN_KEY, collectionId);
+        const messages = JSON.parse(localStorage.getItem(CHAT_KEY) ?? "[]");
+        if (!Array.isArray(messages)) return [];
+        return messages.filter(message =>
+            (message?.role === "user" || message?.role === "model") && typeof message.text === "string");
+    }
+    catch {
+        return [];
+    }
+}
+
+export function saveChat(messages) {
+    try {
+        localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
         return true;
-    } catch {
+    }
+    catch {
         return false;
     }
 }
 
-export function loadOpenCollectionId() {
+export function clearChat() {
     try {
-        const raw = localStorage.getItem(OPEN_KEY);
-        return raw === null ? null : Number(raw);
-    } catch {
-        return null;
+        localStorage.removeItem(CHAT_KEY);
+        return true;
+    }
+    catch {
+        return false;
     }
 }
