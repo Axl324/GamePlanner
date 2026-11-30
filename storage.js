@@ -1,4 +1,5 @@
 const STORAGE_KEY = "gamePlannerCollection"
+const OPEN_KEY = "gamePlannerOpenCollection"; 
 
 export function loadCollections() {
     try {
@@ -21,13 +22,15 @@ export function saveCollections(collections) {
     }
 }
 
-export function nextCollectionId(collections) {
-    let nextId = 1;
-    for (const collection of collections) {
-        if (collection.id >= nextId) {
-            nextId = collection.id + 1;
+export function nextId(items) {
+    let newId = 1;
+    for (const item of items) {
+        if (item.id >= newId) {
+            newId = item.id + 1;
         }
     }
+    return newId;
+}
 
     return nextId;
 }

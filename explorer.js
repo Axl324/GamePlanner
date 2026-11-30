@@ -181,7 +181,7 @@ function createCollectionSelecter(game) {
             button.type = "button";
             button.dataset.addTo = collection.id;
             button.dataset.gameId = game.id;
-            button.textContent = added ? "✓ " + collection.name : collection.name;
+            button.textContent = added ? "Is in " + collection.name : collection.name;
             button.disabled = added;
 
             selecter.append(button);
@@ -200,7 +200,7 @@ function createCollectionSelecter(game) {
 
 function createGame(game) {
     const item = document.createElement("li");
-    item.className = "game-card";
+    item.className = "game-result";
     item.dataset.gameId = game.id;
 
     if (game.background_image) {
