@@ -1,6 +1,6 @@
 import { loadChat, saveChat, clearChat } from "./storage.js";
 
-const config = await import("./config.js").catch(() => null);
+const config = await import("../config.js").catch(() => null);
 const GEMINI_API_KEY = config?.GEMINI_API_KEY ?? "";
 
 // "gemini-flash-latest" always points to Google's current Flash model, so it keeps working
