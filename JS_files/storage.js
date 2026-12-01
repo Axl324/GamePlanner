@@ -36,21 +36,20 @@ export function nextCollectionId(collections) {
     return nextId(collections);
 }
 
-export function saveOpenCollectionId(id) {
+export function saveOpenCollectionId(collectionId) {
     try {
-        localStorage.setItem(OPEN_KEY, String(id));
+        localStorage.setItem(OPEN_KEY, collectionId);
         return true;
-    }
-    catch {
+    } catch {
         return false;
     }
 }
 
 export function loadOpenCollectionId() {
     try {
-        return Number(localStorage.getItem(OPEN_KEY));
-    }
-    catch {
+        const raw = localStorage.getItem(OPEN_KEY);
+        return raw === null ? null : Number(raw);
+    } catch {
         return null;
     }
 }
