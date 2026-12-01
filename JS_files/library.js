@@ -149,7 +149,7 @@ function createDeleteConfirm(collection, gameCount) {
 
 function createCollection(collection) {
     const item = document.createElement("li");
-    item.className = "collection-card";
+    item.className = "collection-card panel";
     item.dataset.collectionId = collection.id;
 
     const games = Array.isArray(collection.games) ? collection.games : [];

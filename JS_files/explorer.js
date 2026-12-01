@@ -200,7 +200,7 @@ function createCollectionSelecter(game) {
 
 function createGame(game) {
     const item = document.createElement("li");
-    item.className = "game-result";
+    item.className = "game-result panel";
     item.dataset.gameId = game.id;
 
     if (game.background_image) {

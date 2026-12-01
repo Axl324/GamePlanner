@@ -1,0 +1,83 @@
+/* Chat */
+.chat-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    max-block-size: var(--height-chat);
+    overflow-y: auto;
+    padding: var(--space-md);
+    border: var(--border-thin) var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-page);
+    list-style: none;
+}
+
+.message {
+    max-inline-size: var(--width-message);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-card);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message-user {
+    align-self: flex-end;
+    border-end-end-radius: var(--radius-small);
+    background: var(--color-lime);
+    color: var(--color-page);
+}
+
+.message-bot {
+    align-self: flex-start;
+    border: var(--border-thin) var(--color-border);
+    border-end-start-radius: var(--radius-small);
+    background: var(--color-card);
+    color: var(--color-text);
+}
+
+.message-pending {
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+
+/* Message field and Send button */
+.input-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+
+/* About GameGuide*/
+.notice {
+    padding: var(--space-lg);
+    border-inline-start: var(--border-accent) var(--color-orange);
+    border-radius: var(--radius-small);
+    background: var(--color-card);
+}
+
+.notice h2 {
+    color: var(--color-orange);
+    font-size: var(--text-h3);
+}
+
+
+/* Wider screens */
+@media (width >= 48rem) {
+    .input-row {
+        flex-direction: row;
+    }
+
+    .input-row input {
+        flex-grow: var(--grow-fill);
+    }
+}

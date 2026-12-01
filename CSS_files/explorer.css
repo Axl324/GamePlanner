@@ -1,0 +1,80 @@
+/* Search bar */
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-md);
+}
+
+.search-bar .field,
+.search-bar .button {
+    flex-grow: var(--grow-fill);
+}
+
+.search-bar .field {
+    flex-basis: var(--width-field-min);
+}
+
+.search-bar .search-field {
+    flex-grow: var(--grow-wide);
+}
+
+.search-bar input,
+.search-bar select {
+    background: var(--color-card);
+}
+
+
+/* Sort buttons */
+.sort-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.sort-bar p {
+    margin-inline-end: var(--space-xs);
+    color: var(--color-text);
+    font-weight: var(--weight-bold);
+}
+
+
+/* Results */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--size-full), var(--grid-min)), var(--track-narrow)));
+    gap: var(--space-lg);
+    padding: var(--space-none);
+    list-style: none;
+}
+
+.game-result {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+}
+
+.game-details {
+    padding: var(--space-none);
+    list-style: none;
+}
+
+.game-result .button {
+    margin-block-start: auto;
+}
+
+
+/* "Add to:" inside a game card. */
+.collection-selecter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-block-start: auto;
+}
+
+.collection-selecter p {
+    flex-basis: var(--size-full);
+}

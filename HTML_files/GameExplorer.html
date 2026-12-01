@@ -5,8 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-    <link rel="stylesheet" href="style.css">
-    <script type="module" src="explorer.js"></script>
+    <link rel="stylesheet" href="../CSS_files/base.css">
+    <link rel="stylesheet" href="../CSS_files/explorer.css">
+    <script type="module" src="../JS_files/explorer.js"></script>
+    <script type="module" src="../JS_files/menu.js"></script>
     <title>Game Explorer</title>
 </head>
 
@@ -15,11 +17,15 @@
     <header class="site-header">
         <div class="container header-bar">
             <figure>
-                <img src="images/icon.svg" height="130" width="195" alt="GamePlannerLogo">
+                <img src="../images/icon.svg" height="130" width="195" alt="GamePlannerLogo">
                 <figcaption>
                     Game Planner+
                 </figcaption>
             </figure>
+            <button class="button button-outline button-small menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav">
+                <span id="menu-icon" aria-hidden="true">☰</span>
+                <span id="menu-label">Menu</span>
+            </button>
         </div>
     </header>
 
