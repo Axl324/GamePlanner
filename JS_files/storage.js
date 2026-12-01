@@ -1,4 +1,4 @@
-const STORAGE_KEY = "gamePlannerCollection"
+const STORAGE_KEY = "gamePlannerCollection";
 const OPEN_KEY = "gamePlannerOpenCollection"; 
 
 export function loadCollections() {
@@ -32,7 +32,27 @@ export function nextId(items) {
     return newId;
 }
 
-    return nextId;
+export function nextCollectionId(collections) {
+    return nextId(collections);
+}
+
+export function saveOpenCollectionId(id) {
+    try {
+        localStorage.setItem(OPEN_KEY, String(id));
+        return true;
+    }
+    catch {
+        return false;
+    }
+}
+
+export function loadOpenCollectionId() {
+    try {
+        return Number(localStorage.getItem(OPEN_KEY));
+    }
+    catch {
+        return null;
+    }
 }
 
 const CHAT_KEY = "gamePlannerChat";

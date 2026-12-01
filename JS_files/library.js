@@ -16,6 +16,10 @@ const state = {
     message: null 
 };
 
+function plural(count, word) {
+    return count + " " + word + (count === 1 ? "" : "s");
+}
+
 function createGameItem(game) {
     const item = document.createElement("li");
     item.className = "collection-game";
@@ -122,12 +126,12 @@ function createDeleteConfirm(collection, gameCount) {
     box.className = "collection-confirm";
 
     const question = document.createElement("p");
-    question.textContent = "Delete \"" + collection.name + "\" and its " + gameCount + " games?";
+    question.textContent = gameCount === 0 ? "Delete \"" + collection.name + "\"?" : "Delete \"" + collection.name + "\" and its " + plural(gameCount, "game") + "?";
     const actions = document.createElement("div");
     actions.className = "collection-actions";
 
     const yes = document.createElement("button");
-    yes.className = "button button-small";
+    yes.className = "button button-danger button-small";
     yes.type = "button";
     yes.dataset.confirmDelete = collection.id;
     yes.textContent = "Yes, delete";
@@ -181,7 +185,7 @@ function createCollection(collection) {
 
     const count = document.createElement("p");
     count.className = "collection-meta";
-    count.textContent = games.length + " games";
+    count.textContent = plural(games.length, "game");
     item.append(count);
 
     if (games.length > 0) {
@@ -215,7 +219,7 @@ function render() {
     statusBox.textContent = "";
     list.textContent = "";
 
-    let summary = "You have " + state.collections.length + " collections.";
+    let summary = "You have " + plural(state.collections.length, "collection") + ".";
 
     if (state.collections.length === 0) {
         summary = "You have no collections yet.";
@@ -322,6 +326,7 @@ collectionForm.addEventListener("submit", (event) => {
 
     state.collections = update;
     state.message = null;
+    collectionForm.reset();
     formStatus.textContent = "Collection \"" + newCollection.name + "\" created.";
     render();
 });

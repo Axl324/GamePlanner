@@ -47,13 +47,13 @@ function buildUrl() {
     let url = BASE_URL + "?key=" + RAWG_API_KEY + "&page_size=" + MAX_SEND_BACK + "&page=" + state.page;
 
     if (state.name !== "") {
-        url += "&search=" + state.name;
+        url += "&search=" + encodeURIComponent(state.name);
     }
     if (state.genre !== "all") {
-        url += "&genres=" + state.genre;
+        url += "&genres=" + encodeURIComponent(state.genre);
     }
     if (state.platform !== "all") {
-        url += "&platforms=" + state.platform;
+        url += "&platforms=" + encodeURIComponent(state.platform);
     }
     return url;
 }

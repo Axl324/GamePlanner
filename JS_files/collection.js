@@ -36,6 +36,10 @@ function sessionsOf(collection) {
     return Array.isArray(collection.sessions) ? collection.sessions : [];
 }
 
+function plural(count, word) {
+    return count + " " + word + (count === 1 ? "" : "s");
+}
+
 function totalHours(sessions) {
     let total = 0;
     for (const session of sessions) {
@@ -118,6 +122,7 @@ function createSessionFields(idPrefix, session) {
     hoursInput.setAttribute("required", "");
     hoursInput.setAttribute("min", "1");
     hoursInput.setAttribute("max", "24");
+    hoursInput.setAttribute("step", "0.5");
 
     const notesField = createField("Notes or progress", idPrefix + "-notes", "notes", "text", session ? session.notes : undefined);
 
@@ -151,7 +156,7 @@ function createRemoveConfirm(game, sessionCount) {
     box.className = "collection-confirm";
 
     const question = document.createElement("p");
-    question.textContent = sessionCount === 0 ? "Remove \"" + game.name + "\" from this collection?" : "Remove \"" + game.name + "\" and its " + sessionCount + " sessions?";
+    question.textContent = sessionCount === 0 ? "Remove \"" + game.name + "\" from this collection?" : "Remove \"" + game.name + "\" and its " + plural(sessionCount, "session") + "?";
 
     const actions = document.createElement("div");
     actions.className = "card-actions";
@@ -191,7 +196,7 @@ function createGameCard(game, sessions) {
 
     const meta = document.createElement("p");
     meta.className = "game-meta";
-    meta.textContent = gameSessions.length + " sessions · " + totalHours(gameSessions) + " hours played";
+    meta.textContent = plural(gameSessions.length, "session") + " · " + plural(totalHours(gameSessions), "hour") + " played";
 
     card.append(title, meta);
 
@@ -251,8 +256,8 @@ function createSession(session) {
 
     const details = document.createElement("p");
     details.textContent = session.notes
-        ? session.hours + " hours · " + session.notes
-        : session.hours + " hours";
+        ? plural(session.hours, "hour") + " · " + session.notes
+        : plural(session.hours, "hour");
 
     item.append(date, game, details);
 
