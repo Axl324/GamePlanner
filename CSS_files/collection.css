@@ -1,0 +1,150 @@
+/* Title area */
+.back-link {
+    display: inline-block;
+    padding-block: var(--space-sm);
+}
+
+.collection-type {
+    color: var(--color-lime);
+    font-family: var(--font-heading);
+    font-size: var(--text-label);
+}
+
+.intro .collection-type {
+    font-size: var(--text-label);
+}
+
+
+/* Bento layout */
+.bento {
+    display: grid;
+    grid-template-areas:
+        "stats"
+        "games"
+        "add"
+        "sessions";
+    gap: var(--space-lg);
+}
+
+.tile-games { grid-area: games; }
+.tile-add { grid-area: add; }
+.tile-sessions { grid-area: sessions; }
+
+
+/* Responsive grids */
+.stats,
+.game-list,
+.session-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(var(--size-full), var(--grid-min)), var(--track-narrow)));
+}
+
+.stats,
+.session-list {
+    padding: var(--space-none);
+    list-style: none;
+}
+
+
+/* Stats */
+.stats {
+    --grid-min: var(--width-stat-min);
+    grid-area: stats;
+    gap: var(--space-md);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+}
+
+.stat-value {
+    color: var(--color-lime);
+    font-family: var(--font-heading);
+    font-size: var(--text-stat);
+}
+
+.stat-label {
+    font-size: var(--text-small);
+}
+
+
+/* Game cards and session cards */
+.game-list {
+    --grid-min: var(--width-game-min);
+    align-items: start;
+    gap: var(--space-md);
+}
+
+.session-list {
+    gap: var(--space-sm);
+}
+
+.game-card,
+.session {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-md);
+    border: var(--border-thin) var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-page);
+}
+
+.game-card {
+    gap: var(--space-sm);
+}
+
+.session {
+    gap: var(--space-xs);
+}
+
+.game-meta,
+.session-game {
+    color: var(--color-text);
+    font-weight: var(--weight-bold);
+}
+
+.game-meta {
+    font-size: var(--text-small);
+}
+
+
+/* Log session button and form */
+.log-session summary {
+    display: block;
+}
+
+.session-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding-block-start: var(--space-md);
+}
+
+
+/* Buttons */
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block-start: auto;
+    padding-block-start: var(--space-xs);
+}
+
+.card-actions .button {
+    flex-grow: var(--grow-fill);
+}
+
+
+/* Wider screens */
+@media (width >= 48rem) {
+    .bento {
+        grid-template-areas:
+            "stats    stats"
+            "games    add"
+            "sessions sessions";
+        grid-template-columns: var(--track-wide) var(--track-narrow);
+    }
+}
