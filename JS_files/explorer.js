@@ -1,6 +1,6 @@
 import { loadCollections, saveCollections } from "./storage.js";
 
-const config = await import("./config.js").catch(() => null);
+const config = await import("../config.js").catch(() => null);
 const RAWG_API_KEY = config?.RAWG_API_KEY ?? "";
 
 const BASE_URL = "https://api.rawg.io/api/games";

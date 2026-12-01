@@ -1,11 +1,10 @@
-const config = await import("./config.js").catch(() => null);
+const config = await import("../config.js").catch(() => null);
 const PUBLIC_KEY = config?.EMAILJS_PUBLIC_KEY ?? "";
 const SERVICE_ID = config?.EMAILJS_SERVICE_ID ?? "";
 const TEAM_TEMPLATE_ID = config?.EMAILJS_TEAM_TEMPLATE_ID ?? "";
 const CONFIRMATION_TEMPLATE_ID = config?.EMAILJS_CONFIRMATION_TEMPLATE_ID ?? "";
 
 const EMAILJS_URL = "https://api.emailjs.com/api/v1.0/email/send";
-// EmailJS accepts one request per second, so the two emails can't be sent at the same time.
 const REQUEST_GAP = 1100;
 const MIN_MESSAGE_LENGTH = 10;
 
@@ -70,7 +69,6 @@ async function sendEmail(templateId, params) {
             })
         });
 
-        // EmailJS answers with plain text ("OK" or the reason of the error), not JSON.
         const text = (await response.text().catch(() => "")).trim();
         console.log("EmailJS response (HTTP " + response.status + "): " + text);
 
@@ -106,7 +104,6 @@ async function sendMessage() {
     render();
 
     try {
-        // A retry after the first email worked must not send it to the team again.
         if (!state.teamSent) {
             await sendEmail(TEAM_TEMPLATE_ID, state.params);
             state.teamSent = true;
@@ -148,7 +145,6 @@ contactForm.addEventListener("submit", (event) => {
 
     const params = readParams();
 
-    // "required" and "minlength" accept text made only of spaces.
     if (params.first_name === "" || params.last_name === "" || params.message.length < MIN_MESSAGE_LENGTH) {
         state.message = "Fill in your name and write at least " + MIN_MESSAGE_LENGTH + " characters in the message.";
         state.canRetry = false;
@@ -163,7 +159,6 @@ contactForm.addEventListener("submit", (event) => {
     sendMessage();
 });
 
-// Retry submits the form again, so it also picks up any correction made in the fields.
 statusBox.addEventListener("click", (event) => {
     const button = event.target.closest("[data-retry]");
     if (!button || !statusBox.contains(button) || state.sending) return;
