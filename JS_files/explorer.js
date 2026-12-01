@@ -1,6 +1,6 @@
 import { loadCollections, saveCollections } from "./storage.js";
 
-const config = await import("./config.js").catch(() => null);
+const config = await import("../config.js").catch(() => null);
 const RAWG_API_KEY = config?.RAWG_API_KEY ?? "";
 
 const BASE_URL = "https://api.rawg.io/api/games";
@@ -47,13 +47,13 @@ function buildUrl() {
     let url = BASE_URL + "?key=" + RAWG_API_KEY + "&page_size=" + MAX_SEND_BACK + "&page=" + state.page;
 
     if (state.name !== "") {
-        url += "&search=" + state.name;
+        url += "&search=" + encodeURIComponent(state.name);
     }
     if (state.genre !== "all") {
-        url += "&genres=" + state.genre;
+        url += "&genres=" + encodeURIComponent(state.genre);
     }
     if (state.platform !== "all") {
-        url += "&platforms=" + state.platform;
+        url += "&platforms=" + encodeURIComponent(state.platform);
     }
     return url;
 }
@@ -200,7 +200,7 @@ function createCollectionSelecter(game) {
 
 function createGame(game) {
     const item = document.createElement("li");
-    item.className = "game-result";
+    item.className = "game-result panel";
     item.dataset.gameId = game.id;
 
     if (game.background_image) {

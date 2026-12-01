@@ -5,7 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-	<link rel="stylesheet" href = "style.css">
+	<link rel="stylesheet" href="../CSS_files/base.css">
+	<link rel="stylesheet" href="../CSS_files/home.css">
+    <script type="module" src="../JS_files/menu.js"></script>
     <title>Game Planner+</title>
 </head>
 
@@ -15,11 +17,15 @@
     <header class="site-header">
 		<div class="container header-bar">
 			<figure>
-				<img src="images/icon.svg" height="130" width="195" alt="GamePlannerLogo">
+				<img src="../images/icon.svg" height="130" width="195" alt="GamePlannerLogo">
 				<figcaption>
 					Game Planner+
 				</figcaption>
 			</figure>
+			<button class="button button-outline button-small menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav">
+				<span id="menu-icon" aria-hidden="true">☰</span>
+				<span id="menu-label">Menu</span>
+			</button>
 		</div>
     </header>
 
@@ -45,8 +51,8 @@
 
 		<section class="about" id="about">
 			<h2>Meet GamePlanner+</h2>
-			<figure>
-				<img src="images/logo_dark.svg" width="320" height="120" alt="GamePlanner+ logo">
+			<figure class="panel">
+				<img src="../images/logo_dark.svg" width="320" height="120" alt="GamePlanner+ logo">
 				<figcaption>GamePlanner Logo</figcaption>
 			</figure>
 			<p>
@@ -60,15 +66,15 @@
 			<p>GamePlanner+ brings together the tools that a player uses every day.</p>
 
 			<div class="card-grid">
-				<article class="feature-card">
+				<article class="feature-card panel">
 					<h3>Collection management</h3>
 					<p>
-						Create collections such as "Currently Playing", "Pending" o "Completed", give each one a name, a 
+						Create collections such as "Currently Playing", "Pending" or "Completed", give each one a name, a 
 						category and a description, and edit or delete them whenever you want.
 					</p>
 				</article>
 
-				<article class="feature-card">
+				<article class="feature-card panel">
 					<h3>Gaming session log</h3>
 					<p>
 						Record the date, the hours played and your notes for every session, so you always know how far 
@@ -76,7 +82,7 @@
 					</p>
 				</article>
 
-				<article class="feature-card">
+				<article class="feature-card panel">
 					<h3>Game Explorer</h3>
 					<p>
 						Search more than 500,000 games by name, genre or platform. See the cover, rating and genre of 
@@ -84,7 +90,7 @@
 					</p>
 				</article>
 
-				<article class="feature-card">
+				<article class="feature-card panel">
 					<h3>GameGuide assistant</h3>
 					<p>
 						Not sure what to play tonight? Tell GameGuide your favourite genres or how much time you have, 
@@ -121,21 +127,21 @@
 			<h2>What players say</h2>
 
 			<div class="card-grid">
-				<article class="testimonial">
+				<article class="testimonial panel">
 					<p>
 						"I had 40 games. With collections and session logs, I finally know which ones I am going to finish!"
 					</p>
 					<p class="testimonial-name">Laura</p>
 				</article>
 
-				<article class="testimonial">
+				<article class="testimonial panel">
 					<p>
-						"I only have one hour per night. GameGuide suggested added to the short games, now I actually complete games."
+						"I only have one hour per night. GameGuide pointed me to shorter games, and now I actually finish them."
 					</p>
 					<p class="testimonial-name">Marc</p>
 				</article>
 
-				<article class="testimonial">
+				<article class="testimonial panel">
 					<p>
 						"Searching a game and adding it to my collection takes seconds."
 					</p>
@@ -189,7 +195,7 @@
         
         <section class="pricing" id="pricing">
 			<h2>Pricing</h2>
-			<article class="pricing-card">
+			<article class="pricing-card panel">
 				<h3>Free Forever</h3>
 				<p>0 € per month</p>
 				<ul>

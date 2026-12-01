@@ -1,4 +1,4 @@
-const STORAGE_KEY = "gamePlannerCollection"
+const STORAGE_KEY = "gamePlannerCollection";
 const OPEN_KEY = "gamePlannerOpenCollection"; 
 
 export function loadCollections() {

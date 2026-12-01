@@ -1,0 +1,100 @@
+/* Create a collection */
+.collection-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.collection-form .form-grid {
+    grid-template-columns: var(--track-narrow);
+}
+
+
+/* Bento grid */
+.collection-grid {
+    display: grid;
+    grid-template-columns: var(--track-narrow);
+    gap: var(--space-lg);
+    padding: var(--space-none);
+    list-style: none;
+}
+
+/* Game collection */
+.collection-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-inline-size: var(--space-none);
+    padding: var(--space-lg);
+    border: var(--border-thin) var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+}
+
+.collection-meta {
+    color: var(--color-text);
+    font-size: var(--text-small);
+    font-weight: var(--weight-bold);
+}
+
+.collection-games {
+    --grid-min: var(--width-stat-min);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--size-full), var(--grid-min)), var(--track-narrow)));
+    gap: var(--space-sm);
+    padding: var(--space-none);
+    list-style: none;
+}
+
+.collection-game {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-inline-size: var(--space-none);
+}
+
+.collection-game p {
+    font-size: var(--text-small);
+}
+
+
+/* Edit form and buttons */
+.collection-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.collection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-block-start: auto;
+}
+
+
+/* Wider screens */
+@media (width >= 48rem) {
+    .collection-form .form-grid {
+        grid-template-columns: repeat(var(--columns-form), var(--track-narrow));
+    }
+
+    .collection-grid {
+        grid-template-columns: repeat(var(--columns-md), var(--track-narrow));
+    }
+
+    .collection-card[data-size="wide"],
+    .collection-card[data-size="large"] {
+        grid-column: span var(--span-big);
+    }
+}
+
+@media (width >= 64rem) {
+    .collection-grid {
+        grid-template-columns: repeat(var(--columns-lg), var(--track-narrow));
+    }
+
+    .collection-card[data-size="large"] {
+        grid-row: span var(--span-big);
+    }
+}
