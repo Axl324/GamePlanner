@@ -32,7 +32,26 @@ export function nextId(items) {
     return newId;
 }
 
-    return nextId;
+export function nextCollectionId(collections) {
+    return nextId(collections);
+}
+
+export function saveOpenCollectionId(collectionId) {
+    try {
+        localStorage.setItem(OPEN_KEY, collectionId);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+export function loadOpenCollectionId() {
+    try {
+        const raw = localStorage.getItem(OPEN_KEY);
+        return raw === null ? null : Number(raw);
+    } catch {
+        return null;
+    }
 }
 
 const CHAT_KEY = "gamePlannerChat";
