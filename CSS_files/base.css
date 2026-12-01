@@ -70,6 +70,7 @@
     --track-narrow:       1fr;
     --track-wide:         2fr;
     --columns-md:         2;
+    --columns-form:       3;
     --columns-lg:         4;
     --span-big:           2;
     --grow-fill:          1;
@@ -134,7 +135,6 @@ summary:focus-visible {
 
 
 /* Layout */
-
 main,
 .container,
 .nav ul {

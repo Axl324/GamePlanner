@@ -5,8 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
-    <link rel="stylesheet" href = "style.css">
-    <script type="module" src="library.js"></script>
+    <link rel="stylesheet" href="../CSS_files/base.css">
+    <link rel="stylesheet" href="../CSS_files/library.css">
+    <script type="module" src="../JS_files/library.js"></script>
+    <script type="module" src="../JS_files/menu.js"></script>
     <title>My Library</title>
 </head>
 
@@ -15,11 +17,15 @@
     <header class="site-header">
 		<div class="container header-bar">
 			<figure>
-				<img src="images/icon.svg" height="130" width="195" alt="GamePlannerLogo">
+				<img src="../images/icon.svg" height="130" width="195" alt="GamePlannerLogo">
 				<figcaption>
 					Game Planner+
 				</figcaption>
 			</figure>
+			<button class="button button-outline button-small menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav">
+			    <span id="menu-icon" aria-hidden="true">☰</span>
+			    <span id="menu-label">Menu</span>
+			</button>
 		</div>
     </header>
 
@@ -43,20 +49,22 @@
         <section class="toolbar">
             <h2>Create a collection</h2>
             <p>All fields except the description are required.</p>
-            
+
             <form class="collection-form" id="collection-form">
-                <div class="field">
-                    <label for="collection-name">Name</label>
-                    <input id="collection-name" name="name" type="text" minlength="2" required>
-                </div>
-                <div class="field">
-                    <label for="collection-type">Type</label>
-                    <input id="collection-type" name="type" type="text" required aria-describedby="collection-type-help">
-                    <p class="hint" id="collection-type-help">For example: RPG, To finish, Multiplayer.</p>
-                </div>
-                <div class="field">
-                    <label for="collection-description">Description</label>
-                    <input id="collection-description" name="description" type="text">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="collection-name">Name</label>
+                        <input id="collection-name" name="name" type="text" minlength="2" required>
+                    </div>
+                    <div class="field">
+                        <label for="collection-type">Type</label>
+                        <input id="collection-type" name="type" type="text" required aria-describedby="collection-type-help">
+                        <p class="hint" id="collection-type-help">For example: RPG, To finish, Multiplayer.</p>
+                    </div>
+                    <div class="field">
+                        <label for="collection-description">Description</label>
+                        <input id="collection-description" name="description" type="text">
+                    </div>
                 </div>
                 <button class="button" type="submit">Create collection</button>
             </form>
@@ -71,7 +79,7 @@
     </main>
 
     <footer class="footer">
-        <p>GamePlanner+ helps you organize your video game backlog and decide what to play next.</p>    
+        <p>GamePlanner+ helps you organize your video game backlog and decide what to play next.</p>
         <p>2026 GamePlanner+</p>
     </footer>
 </body>
