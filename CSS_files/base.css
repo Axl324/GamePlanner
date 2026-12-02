@@ -361,7 +361,8 @@ select {
     font-size: var(--text-logo-sm);
 }
 
-.nav ul {
+.nav ul,
+.footer-links ul {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-none) var(--space-lg);
@@ -369,7 +370,8 @@ select {
     list-style: none;
 }
 
-.nav a {
+.nav a,
+.footer-links a {
     display: block;
     padding-block: var(--space-sm);
     text-decoration: none;
@@ -395,6 +397,10 @@ select {
 
 .menu-ready .nav ul {
     flex-direction: column;
+}
+
+.footer-links ul {
+    justify-content: center;
 }
 
 .footer {
