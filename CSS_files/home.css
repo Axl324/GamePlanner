@@ -117,17 +117,26 @@
 
 
 /* Final call to action */
-.final-cta {
+.final-cta-link {
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    gap: var(--space-md);
     padding: var(--space-2xl) var(--space-lg);
     border-radius: var(--radius-card);
     background: var(--color-lime);
-    color: var(--color-page);
     text-align: center;
+    text-decoration: none;
 }
 
-.final-cta p {
+.final-cta-link,
+.final-cta-link:hover,
+.final-cta-link p {
     color: var(--color-page);
+}
+
+.final-cta-link:hover {
+    background: var(--color-lime-hover);
 }
 
 
