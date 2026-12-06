@@ -3,9 +3,7 @@ import { loadChat, saveChat, clearChat } from "./storage.js";
 const config = await import("../config.js").catch(() => null);
 const GEMINI_API_KEY = config?.GEMINI_API_KEY ?? "";
 
-// "gemini-flash-latest" always points to Google's current Flash model, so it keeps working
-// when older versions are retired (gemini-2.5-flash already returns 404 for new API keys).
-const GEMINI_MODEL = "gemini-flash-latest";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/" + GEMINI_MODEL + ":generateContent";
 const MAX_HISTORY = 20;
 
@@ -49,6 +47,7 @@ class GeminiError extends Error {
 }
 
 function messageFor(error) {
+
     if (error instanceof GeminiError) {
         if (error.status === 403 || (error.status === 400 && /api key/i.test(error.detail))) {
             return "The Gemini API key is missing or not valid. Check GEMINI_API_KEY in config.js.";
@@ -64,9 +63,11 @@ function messageFor(error) {
         }
         return "GameGuide could not answer (" + error.message + "). Try again.";
     }
+
     if (error.message === "Empty reply") {
         return "GameGuide did not send an answer. Try asking in a different way.";
     }
+
     return "GameGuide could not be reached. Check your connection and try again.";
 }
 
@@ -98,7 +99,6 @@ async function askGemini(messages) {
             detail = data?.error?.message ?? "";
         }
         catch {
-            // The error body was not JSON; the status code is enough.
             logResponse(response.status, null);
         }
         throw new GeminiError(response.status, detail);
